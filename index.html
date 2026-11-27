@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subtle Strokes | Futuristic baby invites by Kashish Agrawal</title>
+<meta name="description" content="Subtle Strokes designs futuristic baby invites, created with AI tools by Kashish Agrawal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600&family=Figtree:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pearl: #F6F4FB;
+    --ink: #1B1740;
+    --violet: #8B7BFF;
+    --aqua: #7FE3DA;
+    --blush: #FFB8D6;
+    --muted: #5B5880;
+    --display: "Unbounded", "Trebuchet MS", sans-serif;
+    --body: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--pearl);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 18px;
+    line-height: 1.6;
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--violet); outline-offset: 3px; }
+
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+  header.top { padding: 28px 0; }
+  header.top .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+  .brand { font-family: var(--display); font-weight: 600; font-size: 15px; text-decoration: none; }
+  nav a { margin-left: 22px; text-decoration: none; color: var(--muted); font-size: 16px; }
+  nav a:hover { color: var(--ink); }
+
+  /* Hero */
+  .hero { padding: 40px 0 96px; }
+  .hero .wrap { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 56px; align-items: center; }
+  h1 {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: clamp(2.2rem, 5.4vw, 3.9rem);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+  }
+  .hero p { margin-top: 24px; max-width: 34em; color: var(--muted); }
+  .btn {
+    display: inline-block;
+    margin-top: 32px;
+    padding: 14px 26px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--pearl);
+    text-decoration: none;
+    font-weight: 500;
+    transition: transform .2s ease;
+  }
+  .btn:hover { transform: translateY(-2px); }
+
+  /* The one memorable element: a holographic invite card that tilts with the pointer */
+  .stage { perspective: 900px; display: flex; justify-content: center; }
+  .card {
+    position: relative;
+    width: min(100%, 340px);
+    aspect-ratio: 3 / 4;
+    border-radius: 28px;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    color: var(--ink);
+    background:
+      radial-gradient(circle at 20% 15%, var(--blush), transparent 55%),
+      radial-gradient(circle at 85% 30%, var(--aqua), transparent 50%),
+      radial-gradient(circle at 50% 100%, var(--violet), transparent 60%),
+      #ECE8FF;
+    box-shadow: 0 30px 60px -20px rgba(27, 23, 64, .35);
+    transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition: transform .15s ease-out;
+    overflow: hidden;
+  }
+  .card::after {
+    content: "";
+    position: absolute; inset: 0;
+    background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.55) 48%, transparent 66%);
+    transform: translateX(var(--shine, -60%));
+    transition: transform .2s ease-out;
+    pointer-events: none;
+  }
+  .card .small { font-size: 14px; }
+  .card .name { font-family: var(--display); font-weight: 600; font-size: 2rem; line-height: 1.1; }
+  .card .orbit {
+    width: 96px; height: 96px; border-radius: 50%;
+    border: 1.5px solid var(--ink);
+    position: relative; align-self: center;
+  }
+  .card .orbit::before, .card .orbit::after {
+    content: ""; position: absolute; border-radius: 50%;
+  }
+  .card .orbit::before { inset: 22px; background: var(--ink); }
+  .card .orbit::after { width: 14px; height: 14px; background: var(--aqua); border: 1.5px solid var(--ink); top: -7px; left: 41px; }
+
+  /* Sections */
+  section { padding: 72px 0; }
+  h2 { font-family: var(--display); font-weight: 600; font-size: clamp(1.5rem, 3.2vw, 2.1rem); letter-spacing: -0.01em; line-height: 1.2; }
+  .lead { margin-top: 16px; max-width: 36em; color: var(--muted); }
+
+  .band { background: var(--ink); color: var(--pearl); }
+  .band .lead { color: #C9C5F0; }
+
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 40px; }
+  .grid h3 { font-family: var(--display); font-weight: 400; font-size: 1.05rem; margin-bottom: 8px; }
+  .grid p { color: #C9C5F0; font-size: 16px; }
+
+  .about { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 56px; }
+  .about p + p { margin-top: 16px; }
+
+  footer { padding: 40px 0 56px; color: var(--muted); font-size: 15px; }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+  @media (max-width: 800px) {
+    .hero .wrap, .about { grid-template-columns: 1fr; gap: 40px; }
+    .grid { grid-template-columns: 1fr; }
+    nav a:first-child { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .card, .card::after, .btn { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">Subtle Strokes</a>
+    <nav>
+      <a href="#work">What I make</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Baby invites from the future.</h1>
+        <p>Subtle Strokes designs baby invitations with a futuristic look, made with AI tools and finished by hand. Every invite is built around one family and one new arrival.</p>
+        <a class="btn" href="#contact">Order an invite</a>
+      </div>
+      <div class="stage" id="stage">
+        <div class="card" id="card" aria-label="Sample baby invite design">
+          <span class="small">You&rsquo;re invited to welcome</span>
+          <div class="orbit" aria-hidden="true"></div>
+          <div>
+            <div class="name">Baby<br>Arrives Soon</div>
+            <span class="small">Sample design by Subtle Strokes</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="band" id="work">
+    <div class="wrap">
+      <h2>What I make</h2>
+      <p class="lead">Digital invites for baby showers, naming ceremonies, birth announcements and first birthdays.</p>
+      <div class="grid">
+        <div>
+          <h3>Baby shower invites</h3>
+          <p>Soft, glowing layouts with your names, date and venue, ready to share on WhatsApp or print.</p>
+        </div>
+        <div>
+          <h3>Birth announcements</h3>
+          <p>A single, striking card that tells everyone the news the day your baby arrives.</p>
+        </div>
+        <div>
+          <h3>Custom designs</h3>
+          <p>Tell me your colours and theme and I will design something that matches your family.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap about">
+      <h2>Hi, I&rsquo;m Kashish Agrawal.</h2>
+      <div>
+        <p>I own Subtle Strokes, a small design company that makes baby invites.</p>
+        <p>My designs are futuristic: clean shapes, luminous colour and a bit of the unexpected. I create them with a range of AI tools, then refine every detail so the result feels personal and not generated.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" style="padding-top:0">
+    <div class="wrap">
+      <h2>Let&rsquo;s design your invite</h2>
+      <p class="lead">Send me the baby&rsquo;s name, the date and any colours you love.</p>
+      <!-- Replace the email below with your real email address -->
+      <a class="btn" href="mailto:hello@example.com">Email Kashish</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 Subtle Strokes</span>
+    <span>Designed by Kashish Agrawal</span>
+  </div>
+</footer>
+
+<script>
+  // Tilt the invite card toward the pointer (skipped if the visitor prefers reduced motion)
+  (function () {
+    var card = document.getElementById("card");
+    var stage = document.getElementById("stage");
+    if (!card || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    stage.addEventListener("pointermove", function (e) {
+      var r = card.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width - 0.5;
+      var y = (e.clientY - r.top) / r.height - 0.5;
+      card.style.setProperty("--ry", (x * 14).toFixed(1) + "deg");
+      card.style.setProperty("--rx", (-y * 14).toFixed(1) + "deg");
+      card.style.setProperty("--shine", (x * 120).toFixed(0) + "%");
+    });
+    stage.addEventListener("pointerleave", function () {
+      card.style.setProperty("--ry", "0deg");
+      card.style.setProperty("--rx", "0deg");
+      card.style.setProperty("--shine", "-60%");
+    });
+  })();
+</script>
+</body>
+</html>
