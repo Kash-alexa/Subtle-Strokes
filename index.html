@@ -2,12 +2,18 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Baby Announcement</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { height: 100%; background: #cfe6f6; overflow: hidden; -webkit-tap-highlight-color: transparent; }
-  #bg { position: fixed; inset: 0; background: #cfe6f6; display: flex; align-items: center; justify-content: center; }
+  html, body { height: 100%; background: #eaf4fb; overflow: hidden; -webkit-tap-highlight-color: transparent; }
+  #bg { position: fixed; inset: 0; background: #eaf4fb; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+
+  /* soft blurred extension of the artwork fills the letterbox gaps on tall phones
+     (instead of a flat blue band). Pure ambience — never cropped/zoomed main art. */
+  #bgfill { position: fixed; inset: -4%; width: 108%; height: 108%; object-fit: cover;
+            filter: blur(34px) saturate(1.04) brightness(1.02); transform: scale(1.08);
+            pointer-events: none; user-select: none; -webkit-user-drag: none; z-index: 0; }
 
   /* fixed 9:16 stage — the whole 1080x1920 artwork always shows, never cropped */
   #stage {
@@ -15,7 +21,8 @@
     width: min(100vw, 56.25dvh);
     height: min(177.78vw, 100dvh);
     overflow: hidden;
-    background: #cfe6f6;
+    background: #eaf4fb;
+    z-index: 1;
   }
   .fill { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; display: block;
           pointer-events: none; user-select: none; -webkit-user-drag: none; }
@@ -62,6 +69,7 @@
 </head>
 <body>
 <div id="bg">
+  <img id="bgfill" src="assets/p2_cover.jpg" alt="" aria-hidden="true">
   <div id="stage">
 
     <!-- scratch page, revealed when the video ends -->
