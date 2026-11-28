@@ -2,241 +2,259 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Subtle Strokes | Futuristic baby invites by Kashish Agrawal</title>
-<meta name="description" content="Subtle Strokes designs futuristic baby invites, created with AI tools by Kashish Agrawal.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600&family=Figtree:wght@400;500&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Baby Announcement</title>
 <style>
-  :root {
-    --pearl: #F6F4FB;
-    --ink: #1B1740;
-    --violet: #8B7BFF;
-    --aqua: #7FE3DA;
-    --blush: #FFB8D6;
-    --muted: #5B5880;
-    --display: "Unbounded", "Trebuchet MS", sans-serif;
-    --body: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
-  }
-  * { box-sizing: border-box; margin: 0; }
-  html { scroll-behavior: smooth; }
-  body {
-    background: var(--pearl);
-    color: var(--ink);
-    font-family: var(--body);
-    font-size: 18px;
-    line-height: 1.6;
-  }
-  a { color: inherit; }
-  :focus-visible { outline: 3px solid var(--violet); outline-offset: 3px; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; background: #cfe6f6; overflow: hidden; -webkit-tap-highlight-color: transparent; }
+  #bg { position: fixed; inset: 0; background: #cfe6f6; display: flex; align-items: center; justify-content: center; }
 
-  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
-
-  header.top { padding: 28px 0; }
-  header.top .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
-  .brand { font-family: var(--display); font-weight: 600; font-size: 15px; text-decoration: none; }
-  nav a { margin-left: 22px; text-decoration: none; color: var(--muted); font-size: 16px; }
-  nav a:hover { color: var(--ink); }
-
-  /* Hero */
-  .hero { padding: 40px 0 96px; }
-  .hero .wrap { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 56px; align-items: center; }
-  h1 {
-    font-family: var(--display);
-    font-weight: 600;
-    font-size: clamp(2.2rem, 5.4vw, 3.9rem);
-    line-height: 1.08;
-    letter-spacing: -0.02em;
-  }
-  .hero p { margin-top: 24px; max-width: 34em; color: var(--muted); }
-  .btn {
-    display: inline-block;
-    margin-top: 32px;
-    padding: 14px 26px;
-    border-radius: 999px;
-    background: var(--ink);
-    color: var(--pearl);
-    text-decoration: none;
-    font-weight: 500;
-    transition: transform .2s ease;
-  }
-  .btn:hover { transform: translateY(-2px); }
-
-  /* The one memorable element: a holographic invite card that tilts with the pointer */
-  .stage { perspective: 900px; display: flex; justify-content: center; }
-  .card {
+  /* fixed 9:16 stage — the whole 1080x1920 artwork always shows, never cropped */
+  #stage {
     position: relative;
-    width: min(100%, 340px);
-    aspect-ratio: 3 / 4;
-    border-radius: 28px;
-    padding: 30px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    color: var(--ink);
-    background:
-      radial-gradient(circle at 20% 15%, var(--blush), transparent 55%),
-      radial-gradient(circle at 85% 30%, var(--aqua), transparent 50%),
-      radial-gradient(circle at 50% 100%, var(--violet), transparent 60%),
-      #ECE8FF;
-    box-shadow: 0 30px 60px -20px rgba(27, 23, 64, .35);
-    transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-    transition: transform .15s ease-out;
+    width: min(100vw, 56.25dvh);
+    height: min(177.78vw, 100dvh);
     overflow: hidden;
+    background: #cfe6f6;
   }
-  .card::after {
-    content: "";
-    position: absolute; inset: 0;
-    background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.55) 48%, transparent 66%);
-    transform: translateX(var(--shine, -60%));
-    transition: transform .2s ease-out;
-    pointer-events: none;
-  }
-  .card .small { font-size: 14px; }
-  .card .name { font-family: var(--display); font-weight: 600; font-size: 2rem; line-height: 1.1; }
-  .card .orbit {
-    width: 96px; height: 96px; border-radius: 50%;
-    border: 1.5px solid var(--ink);
-    position: relative; align-self: center;
-  }
-  .card .orbit::before, .card .orbit::after {
-    content: ""; position: absolute; border-radius: 50%;
-  }
-  .card .orbit::before { inset: 22px; background: var(--ink); }
-  .card .orbit::after { width: 14px; height: 14px; background: var(--aqua); border: 1.5px solid var(--ink); top: -7px; left: 41px; }
+  .fill { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; display: block;
+          pointer-events: none; user-select: none; -webkit-user-drag: none; }
 
-  /* Sections */
-  section { padding: 72px 0; }
-  h2 { font-family: var(--display); font-weight: 600; font-size: clamp(1.5rem, 3.2vw, 2.1rem); letter-spacing: -0.01em; line-height: 1.2; }
-  .lead { margin-top: 16px; max-width: 36em; color: var(--muted); }
+  /* ---------- scratch page (under the intro video) ---------- */
+  #scratch { position: absolute; inset: 0; z-index: 10; }
+  #revealImg { z-index: 1; }                                   /* "Baby Boy", revealed underneath */
+  #scratchCanvas { position: absolute; left: 0; top: 0; z-index: 2; width: 100%; height: 100%;
+                   touch-action: none; cursor: grab; }
+  #scratchCanvas:active { cursor: grabbing; }
+  #scratchCanvas.gone { pointer-events: none; opacity: 0; transition: opacity 650ms ease; }
 
-  .band { background: var(--ink); color: var(--pearl); }
-  .band .lead { color: #C9C5F0; }
+  #revealGlow { position:absolute; left:50%; top:47.9%; transform:translate(-50%,-50%) scale(.6);
+                z-index:1; width:72%; aspect-ratio:1; border-radius:50%; pointer-events:none; opacity:0;
+                background: radial-gradient(circle, rgba(120,195,255,.55), rgba(120,195,255,0) 68%); }
+  #scratch.done #revealGlow { animation: glowPop 1.3s ease-out both; }
+  @keyframes glowPop { 0%{opacity:0; transform:translate(-50%,-50%) scale(.6)}
+                        45%{opacity:1; transform:translate(-50%,-50%) scale(1.05)}
+                        100%{opacity:0; transform:translate(-50%,-50%) scale(1.25)} }
+  #scratch.done #revealImg { animation: revealPop 1100ms cubic-bezier(.22,1.2,.36,1) both; transform-origin:50% 48%; }
+  @keyframes revealPop { 0%{ transform:scale(1) } 35%{ transform:scale(1.025) } 100%{ transform:scale(1) } }
 
-  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 40px; }
-  .grid h3 { font-family: var(--display); font-weight: 400; font-size: 1.05rem; margin-bottom: 8px; }
-  .grid p { color: #C9C5F0; font-size: 16px; }
+  /* glossy shine sweeping across the "scratch to reveal" glass */
+  #shine { position: absolute; inset: 0; z-index: 3; pointer-events: none; opacity: 0;
+           transition: opacity .6s ease;
+           clip-path: ellipse(23.6% 15.4% at 50.46% 47.92%); overflow: hidden; }
+  #scratch.ready #shine { opacity: 1; }
+  #scratch.scratching #shine,
+  #scratch.done #shine { opacity: 0; }   /* shine only on the idle "gently scratch" screen */
+  #shine::before { content: ""; position: absolute; top: -25%; left: -60%; width: 46%; height: 150%;
+    background: linear-gradient(115deg, rgba(255,255,255,0) 30%, rgba(255,255,255,.28) 44%,
+                rgba(255,255,255,.75) 50%, rgba(255,255,255,.28) 56%, rgba(255,255,255,0) 70%);
+    transform: rotate(9deg); animation: shineSweep 3.8s ease-in-out infinite; }
+  @keyframes shineSweep { 0% { left: -60%; } 60%, 100% { left: 150%; } }
 
-  .about { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 56px; }
-  .about p + p { margin-top: 16px; }
+  /* petal + popper celebration — must sit above the scratch page (z-index 10) */
+  #petals { position: absolute; inset: 0; z-index: 40; pointer-events: none; }
 
-  footer { padding: 40px 0 56px; color: var(--muted); font-size: 15px; }
-  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
-
-  @media (max-width: 800px) {
-    .hero .wrap, .about { grid-template-columns: 1fr; gap: 40px; }
-    .grid { grid-template-columns: 1fr; }
-    nav a:first-child { display: none; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    .card, .card::after, .btn { transition: none; }
-  }
+  /* ---------- intro video (screen one) ---------- */
+  #intro { position: absolute; inset: 0; z-index: 50; cursor: pointer; background:#cfe6f6; }
+  #introVideo { background:#cfe6f6; }
+  #intro.gone { opacity: 0; pointer-events: none; transition: opacity 1000ms ease; }
 </style>
 </head>
 <body>
+<div id="bg">
+  <div id="stage">
 
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="#top">Subtle Strokes</a>
-    <nav>
-      <a href="#work">What I make</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
-    </nav>
+    <!-- scratch page, revealed when the video ends -->
+    <section id="scratch">
+      <img class="fill" id="revealImg" src="assets/p2_reveal.jpg" alt="We are blessed with a baby boy">
+      <div id="revealGlow"></div>
+      <canvas id="scratchCanvas"></canvas>
+      <div id="shine"></div>
+    </section>
+
+    <canvas id="petals"></canvas>
+
+    <!-- screen one: the intro video; tap to play -->
+    <div id="intro" role="button" tabindex="0" aria-label="Tap to begin">
+      <video class="fill" id="introVideo" playsinline webkit-playsinline muted preload="auto"
+             poster="assets/intro_poster.jpg" src="assets/intro_web.mp4"></video>
+    </div>
+
   </div>
-</header>
-
-<main id="top">
-  <div class="hero">
-    <div class="wrap">
-      <div>
-        <h1>Baby invites from the future.</h1>
-        <p>Subtle Strokes designs baby invitations with a futuristic look, made with AI tools and finished by hand. Every invite is built around one family and one new arrival.</p>
-        <a class="btn" href="#contact">Order an invite</a>
-      </div>
-      <div class="stage" id="stage">
-        <div class="card" id="card" aria-label="Sample baby invite design">
-          <span class="small">You&rsquo;re invited to welcome</span>
-          <div class="orbit" aria-hidden="true"></div>
-          <div>
-            <div class="name">Baby<br>Arrives Soon</div>
-            <span class="small">Sample design by Subtle Strokes</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <section class="band" id="work">
-    <div class="wrap">
-      <h2>What I make</h2>
-      <p class="lead">Digital invites for baby showers, naming ceremonies, birth announcements and first birthdays.</p>
-      <div class="grid">
-        <div>
-          <h3>Baby shower invites</h3>
-          <p>Soft, glowing layouts with your names, date and venue, ready to share on WhatsApp or print.</p>
-        </div>
-        <div>
-          <h3>Birth announcements</h3>
-          <p>A single, striking card that tells everyone the news the day your baby arrives.</p>
-        </div>
-        <div>
-          <h3>Custom designs</h3>
-          <p>Tell me your colours and theme and I will design something that matches your family.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="about">
-    <div class="wrap about">
-      <h2>Hi, I&rsquo;m Kashish Agrawal.</h2>
-      <div>
-        <p>I own Subtle Strokes, a small design company that makes baby invites.</p>
-        <p>My designs are futuristic: clean shapes, luminous colour and a bit of the unexpected. I create them with a range of AI tools, then refine every detail so the result feels personal and not generated.</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="contact" style="padding-top:0">
-    <div class="wrap">
-      <h2>Let&rsquo;s design your invite</h2>
-      <p class="lead">Send me the baby&rsquo;s name, the date and any colours you love.</p>
-      <!-- Replace the email below with your real email address -->
-      <a class="btn" href="mailto:hello@example.com">Email Kashish</a>
-    </div>
-  </section>
-</main>
-
-<footer>
-  <div class="wrap">
-    <span>&copy; 2026 Subtle Strokes</span>
-    <span>Designed by Kashish Agrawal</span>
-  </div>
-</footer>
+</div>
 
 <script>
-  // Tilt the invite card toward the pointer (skipped if the visitor prefers reduced motion)
-  (function () {
-    var card = document.getElementById("card");
-    var stage = document.getElementById("stage");
-    if (!card || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    stage.addEventListener("pointermove", function (e) {
-      var r = card.getBoundingClientRect();
-      var x = (e.clientX - r.left) / r.width - 0.5;
-      var y = (e.clientY - r.top) / r.height - 0.5;
-      card.style.setProperty("--ry", (x * 14).toFixed(1) + "deg");
-      card.style.setProperty("--rx", (-y * 14).toFixed(1) + "deg");
-      card.style.setProperty("--shine", (x * 120).toFixed(0) + "%");
+(function () {
+  var COVER = 'assets/p2_cover.jpg';
+  var OV = { cx: 545/1080, cy: 920/1920, rx: 255/1080, ry: 296/1920 };   // oval glass to scratch
+  var BRUSH = 0.055;
+  var DONE_AT = 0.5;
+
+  var stage   = document.getElementById('stage');
+  var intro   = document.getElementById('intro');
+  var video   = document.getElementById('introVideo');
+  var scratch = document.getElementById('scratch');
+  var canvas  = document.getElementById('scratchCanvas');
+  var ctx = canvas.getContext('2d');
+
+  var coverImg = new Image(); coverImg.src = COVER;
+  var W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+  var geo = null, grid = null, scratching = false, done = false, armed = false;
+
+  function layout() {
+    var r = stage.getBoundingClientRect();
+    W = Math.round(r.width); H = Math.round(r.height);
+    canvas.width = W * dpr; canvas.height = H * dpr;
+    canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    // stage is exactly 9:16, so the art fills it with no letterbox inside
+    geo = { cx: OV.cx * W, cy: OV.cy * H, rx: OV.rx * W, ry: OV.ry * H };
+    buildGrid(); paintCover();
+  }
+
+  function buildGrid() {
+    var cols = 26, rows = 30, inside = 0, cells = new Uint8Array(cols * rows), mark = new Uint8Array(cols * rows);
+    var x0 = geo.cx - geo.rx, y0 = geo.cy - geo.ry, cw = (geo.rx * 2) / cols, ch = (geo.ry * 2) / rows;
+    for (var rr = 0; rr < rows; rr++) for (var c = 0; c < cols; c++) {
+      var mx = x0 + (c + 0.5) * cw, my = y0 + (rr + 0.5) * ch;
+      var nx = (mx - geo.cx) / geo.rx, ny = (my - geo.cy) / geo.ry;
+      if (nx * nx + ny * ny <= 1) { cells[rr * cols + c] = 1; inside++; }
+    }
+    grid = { cols: cols, rows: rows, x0: x0, y0: y0, cw: cw, ch: ch, cells: cells, mark: mark, inside: inside, hit: 0 };
+  }
+  function markGrid(x, y) {
+    if (!grid) return;
+    var g = grid, rad = BRUSH * W,
+        c0 = ((x - rad - g.x0) / g.cw) | 0, c1 = ((x + rad - g.x0) / g.cw) | 0,
+        r0 = ((y - rad - g.y0) / g.ch) | 0, r1 = ((y + rad - g.y0) / g.ch) | 0;
+    for (var rr = Math.max(0, r0); rr <= Math.min(g.rows - 1, r1); rr++)
+      for (var c = Math.max(0, c0); c <= Math.min(g.cols - 1, c1); c++) {
+        var i = rr * g.cols + c; if (g.cells[i] && !g.mark[i]) { g.mark[i] = 1; g.hit++; }
+      }
+  }
+  function progress() { return grid && grid.inside ? grid.hit / grid.inside : 0; }
+
+  function paintCover() {
+    if (!coverImg.complete || done) return;
+    ctx.save(); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    ctx.beginPath(); ctx.ellipse(geo.cx, geo.cy, geo.rx, geo.ry, 0, 0, Math.PI * 2); ctx.clip();
+    ctx.drawImage(coverImg, 0, 0, W, H);
+    ctx.restore();
+  }
+
+  function pos(e) { var r = canvas.getBoundingClientRect(), p = e.touches ? e.touches[0] : e;
+                    return { x: p.clientX - r.left, y: p.clientY - r.top }; }
+  function erase(x, y) {
+    ctx.save(); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.globalCompositeOperation = 'destination-out';
+    ctx.beginPath(); ctx.arc(x, y, BRUSH * W, 0, Math.PI * 2); ctx.fill();
+    ctx.restore(); markGrid(x, y);
+  }
+  var lx, ly;
+  function stroke(x, y) {
+    if (lx == null) erase(x, y);
+    else { var d = Math.hypot(x - lx, y - ly), step = BRUSH * W * 0.6;
+           for (var i = 0; i <= d; i += step) erase(lx + (x - lx) * i / d, ly + (y - ly) * i / d); }
+    lx = x; ly = y;
+  }
+
+  function finish() {
+    if (done) return; done = true;
+    scratch.classList.add('done');
+    canvas.classList.add('gone');
+    setTimeout(function () { if (canvas.parentNode) canvas.remove(); }, 700);
+    celebrate();
+  }
+
+  function celebrate() {
+    var pc = document.getElementById('petals'), pctx = pc.getContext('2d');
+    pc.width = W * dpr; pc.height = H * dpr; pc.style.width = W + 'px'; pc.style.height = H + 'px';
+    pctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var petalCols = ['#f7b9d2', '#bcdcf5', '#ffd6e6', '#cdeae0', '#ffe4bd', '#ffffff'];
+    var start = performance.now(), LIFE = 6000, P = [];
+
+    // gentle petals/hearts showering from the top (staggered so it keeps falling a while)
+    for (var i = 0; i < 60; i++) P.push({
+      x: Math.random() * W, y: -40 - Math.random() * H * 0.9,
+      s: 7 + Math.random() * 9, vy: 1.5 + Math.random() * 2.3, vx: (Math.random() - .5) * 0.8,
+      sway: 0.5 + Math.random() * 1.1, ph: Math.random() * 6.28, rot: Math.random() * 6.28,
+      vr: (Math.random() - .5) * 0.05, col: petalCols[(Math.random() * petalCols.length) | 0],
+      heart: Math.random() < 0.4, delay: Math.random() * 3400, a: 0
     });
-    stage.addEventListener("pointerleave", function () {
-      card.style.setProperty("--ry", "0deg");
-      card.style.setProperty("--rx", "0deg");
-      card.style.setProperty("--shine", "-60%");
-    });
-  })();
+
+    function drawPetal(p) {
+      pctx.save(); pctx.translate(p.x, p.y); pctx.rotate(p.rot); pctx.globalAlpha = p.a; pctx.fillStyle = p.col;
+      if (p.heart) { var s = p.s; pctx.beginPath(); pctx.moveTo(0, s * .3);
+        pctx.bezierCurveTo(s * .5, -s * .35, s * 1.1, s * .25, 0, s);
+        pctx.bezierCurveTo(-s * 1.1, s * .25, -s * .5, -s * .35, 0, s * .3); pctx.fill();
+      } else { pctx.beginPath(); pctx.ellipse(0, 0, p.s * .55, p.s, 0, 0, 6.2832); pctx.fill();
+        pctx.globalAlpha = p.a * .5; pctx.fillStyle = '#fff';
+        pctx.beginPath(); pctx.ellipse(-p.s * .15, -p.s * .2, p.s * .18, p.s * .4, 0, 0, 6.2832); pctx.fill(); }
+      pctx.restore();
+    }
+    function tick(now) {
+      var t = now - start; if (t > LIFE + 2200) { pctx.clearRect(0, 0, W, H); return; }
+      pctx.clearRect(0, 0, W, H);
+      for (var i = 0; i < P.length; i++) {
+        var p = P[i]; if (t < p.delay) continue; var lt = t - p.delay;
+        p.y += p.vy; p.x += p.vx + Math.sin(lt / 420 + p.ph) * p.sway; p.rot += p.vr;
+        p.a = Math.min(1, lt / 300) * Math.max(0, 1 - Math.max(0, lt - (LIFE - 1400)) / 1400);
+        if (p.y < H + 40) drawPetal(p);
+      }
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  function onMove(e) {
+    if (!armed || done) return; e.preventDefault();
+    if (!scratching) { scratching = true; scratch.classList.add('scratching'); }
+    var p = pos(e); stroke(p.x, p.y);
+    if (progress() >= DONE_AT) finish();
+  }
+  function onDown(e) { if (!armed || done) return; lx = ly = null; onMove(e);
+    window.addEventListener('pointermove', onMove, { passive: false });
+    window.addEventListener('pointerup', onUp); }
+  function onUp() { lx = ly = null; window.removeEventListener('pointermove', onMove);
+    window.removeEventListener('pointerup', onUp); }
+  canvas.addEventListener('pointerdown', onDown);
+
+  // ---- intro video → scratch handoff (a dissolve) ----
+  function showScratch() {
+    if (armed) return; armed = true;
+    scratch.classList.add('ready');                 // starts the glass shine
+    intro.classList.add('gone');
+    setTimeout(function () { intro.style.visibility = 'hidden'; }, 1050);
+  }
+  video.addEventListener('ended', showScratch);
+  video.addEventListener('timeupdate', function () {
+    if (video.duration && video.currentTime >= video.duration - 0.08) showScratch();
+  });
+
+  // ---- reliable tap-to-play ----
+  var started = false, wantPlay = false;
+  function tryPlay() {
+    if (started || armed) return;
+    video.muted = true; video.defaultMuted = true; video.playsInline = true;
+    var p;
+    try { p = video.play(); } catch (e) { wantPlay = true; return; }
+    if (p && p.then) p.then(function () { started = true; wantPlay = false; })
+                      .catch(function () { wantPlay = true; });   // not ready yet — play on canplay / next tap
+    else started = true;
+  }
+  video.addEventListener('canplay', function () { if (wantPlay && !started) tryPlay(); });
+  intro.addEventListener('click', tryPlay);
+  intro.addEventListener('touchstart', function (e) { tryPlay(); }, { passive: true });
+  intro.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tryPlay(); }
+  });
+
+  coverImg.onload = layout;
+  if (coverImg.complete) layout();
+  window.addEventListener('resize', function () { if (!done) layout(); });
+  video.load();
+})();
 </script>
 </body>
 </html>
