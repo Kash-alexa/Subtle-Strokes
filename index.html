@@ -146,7 +146,8 @@
     if (!coverImg.complete || done) return;
     ctx.save(); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
-    ctx.beginPath(); ctx.ellipse(geo.cx, geo.cy, geo.rx, geo.ry, 0, 0, Math.PI * 2); ctx.clip();
+    // draw the FULL original cover (frame + background), not just the oval, so the
+    // "Gently scratch to reveal" page stays the original design until scratched away
     ctx.drawImage(coverImg, 0, 0, W, H);
     ctx.restore();
   }
