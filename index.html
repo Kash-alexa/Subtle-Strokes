@@ -6,22 +6,31 @@
 <title>Baby Announcement</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { height: 100%; background: #eaf4fb; overflow: hidden; -webkit-tap-highlight-color: transparent; }
-  #bg { position: fixed; inset: 0; background: #eaf4fb; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  html, body { height: 100%; background: #eaf4fb; -webkit-tap-highlight-color: transparent; }
+  body { overflow: hidden; }
 
-  /* soft blurred extension of the artwork fills the letterbox gaps on tall phones
-     (instead of a flat blue band). Pure ambience — never cropped/zoomed main art. */
+  /* soft blurred backdrop — stays FIXED behind both sections so the scroll feels like one world */
   #bgfill { position: fixed; inset: -4%; width: 108%; height: 108%; object-fit: cover;
             filter: blur(34px) saturate(1.04) brightness(1.02); transform: scale(1.08);
             pointer-events: none; user-select: none; -webkit-user-drag: none; z-index: 0; }
 
-  /* fixed 9:16 stage — the whole 1080x1920 artwork always shows, never cropped */
-  #stage {
+  /* vertical scroller holding the two stacked 9:16 sections; locked until the reveal is done */
+  #scroller { position: fixed; inset: 0; z-index: 1; overflow: hidden;
+              scroll-behavior: smooth; -webkit-overflow-scrolling: touch; }
+  #scroller.scrollable { overflow-y: auto; scroll-snap-type: y proximity; }
+  #scroller::-webkit-scrollbar { width: 0; height: 0; }
+  #scroller { scrollbar-width: none; }
+
+  .panel { height: 100dvh; width: 100%; position: relative;
+           display: flex; align-items: center; justify-content: center;
+           scroll-snap-align: center; }
+
+  /* 9:16 stage — the whole 1080x1920 artwork always shows, never cropped */
+  #stage, #stage2 {
     position: relative;
     width: min(100vw, 56.25dvh);
     height: min(177.78vw, 100dvh);
     overflow: hidden;
-    background: #eaf4fb;
     z-index: 1;
   }
   .fill { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; display: block;
@@ -61,35 +70,75 @@
   /* petal + popper celebration — must sit above the scratch page (z-index 10) */
   #petals { position: absolute; inset: 0; z-index: 40; pointer-events: none; }
 
+  /* ---------- scroll-down hint — appears after the reveal ---------- */
+  #scrollHint { position: absolute; left: 50%; bottom: 4.5%; transform: translateX(-50%);
+                z-index: 45; text-align: center; pointer-events: none; opacity: 0;
+                transition: opacity .8s ease; color: #8a6a53;
+                text-shadow: 0 1px 3px rgba(255,255,255,.65);
+                font-family: Georgia, 'Times New Roman', serif; }
+  #panel1.showhint #scrollHint { opacity: 1; animation: hintBob 1.9s ease-in-out infinite; }
+  #scrollHint.hide { opacity: 0 !important; animation: none; }
+  #scrollHint .label { font-size: 15px; letter-spacing: .42em; font-style: italic; }
+  #scrollHint .chevs { margin-top: 7px; display: flex; flex-direction: column; align-items: center; }
+  #scrollHint .chevs svg { width: 24px; height: 12px; display: block; }
+  #scrollHint .chevs svg:nth-child(2) { opacity: .5; margin-top: -4px; }
+  @keyframes hintBob { 0%,100% { transform: translateX(-50%) translateY(0); }
+                       50%      { transform: translateX(-50%) translateY(8px); } }
+
   /* ---------- intro video (screen one) ---------- */
   #intro { position: absolute; inset: 0; z-index: 50; cursor: pointer; background:#cfe6f6; }
   #introVideo { background:#cfe6f6; }
   #intro.gone { opacity: 0; pointer-events: none; transition: opacity 1000ms ease; }
+
+  /* ---------- section two: the nursery loop ---------- */
+  #nursery { background:#dcebf7; }
 </style>
 </head>
 <body>
-<div id="bg">
-  <img id="bgfill" src="assets/p2_cover.jpg" alt="" aria-hidden="true">
-  <div id="stage">
+<img id="bgfill" src="assets/p2_cover.jpg" alt="" aria-hidden="true">
+<main id="scroller">
 
-    <!-- scratch page, revealed when the video ends -->
-    <section id="scratch">
-      <img class="fill" id="revealImg" src="assets/p2_reveal.jpg" alt="We are blessed with a baby boy">
-      <div id="revealGlow"></div>
-      <canvas id="scratchCanvas"></canvas>
-      <div id="shine"></div>
-    </section>
+  <!-- section one: the interactive announcement -->
+  <section class="panel" id="panel1">
+    <div id="stage">
 
-    <canvas id="petals"></canvas>
+      <!-- scratch page, revealed when the video ends -->
+      <section id="scratch">
+        <img class="fill" id="revealImg" src="assets/p2_reveal.jpg" alt="We are blessed with a baby boy">
+        <div id="revealGlow"></div>
+        <canvas id="scratchCanvas"></canvas>
+        <div id="shine"></div>
+      </section>
 
-    <!-- screen one: the intro video; tap to play -->
-    <div id="intro" role="button" tabindex="0" aria-label="Tap to begin">
-      <video class="fill" id="introVideo" playsinline webkit-playsinline muted preload="auto"
-             poster="assets/intro_poster.jpg" src="assets/intro_web.mp4"></video>
+      <canvas id="petals"></canvas>
+
+      <!-- screen one: the intro video; tap to play -->
+      <div id="intro" role="button" tabindex="0" aria-label="Tap to begin">
+        <video class="fill" id="introVideo" playsinline webkit-playsinline muted preload="auto"
+               poster="assets/intro_poster.jpg" src="assets/intro_web.mp4"></video>
+      </div>
+
     </div>
 
-  </div>
-</div>
+    <!-- scroll-down hint, shown once the baby is revealed -->
+    <div id="scrollHint" aria-hidden="true">
+      <div class="label">SCROLL</div>
+      <div class="chevs">
+        <svg viewBox="0 0 24 12" fill="none"><path d="M2 2l10 8 10-8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg viewBox="0 0 24 12" fill="none"><path d="M2 2l10 8 10-8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- section two: the looping nursery scene -->
+  <section class="panel" id="panel2">
+    <div id="stage2">
+      <video class="fill" id="nursery" loop muted playsinline webkit-playsinline preload="auto"
+             poster="assets/nursery_poster.jpg" src="assets/nursery.mp4"></video>
+    </div>
+  </section>
+
+</main>
 
 <script>
 (function () {
@@ -174,7 +223,29 @@
     canvas.classList.add('gone');
     setTimeout(function () { if (canvas.parentNode) canvas.remove(); }, 700);
     celebrate();
+    enableScroll();
   }
+
+  // ---- unlock scroll to the nursery section + show the scroll hint ----
+  var scroller   = document.getElementById('scroller');
+  var panel1     = document.getElementById('panel1');
+  var scrollHint = document.getElementById('scrollHint');
+  var nursery    = document.getElementById('nursery');
+  var scrollOn = false;
+  function enableScroll() {
+    if (scrollOn) return; scrollOn = true;
+    try { nursery.muted = true; nursery.play().catch(function () {}); } catch (e) {}
+    setTimeout(function () {                     // let the reveal settle before inviting the scroll
+      scroller.classList.add('scrollable');
+      panel1.classList.add('showhint');
+    }, 1700);
+  }
+  scroller.addEventListener('scroll', function () {
+    if (scroller.scrollTop > 8) scrollHint.classList.add('hide');
+    if (scroller.scrollTop > scroller.clientHeight * 0.4 && nursery.paused) {
+      try { nursery.play().catch(function () {}); } catch (e) {}
+    }
+  }, { passive: true });
 
   function celebrate() {
     var pc = document.getElementById('petals'), pctx = pc.getContext('2d');
