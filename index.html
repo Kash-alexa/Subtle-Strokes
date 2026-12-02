@@ -98,12 +98,12 @@
      (Separate small crops avoid loading three full-size copies, which broke on mobile.) */
   /* the family text keeps its own contained 9:16 size (centred in the viewport) so it stays
      a readable size instead of zooming with the cover-filled nursery behind it */
-  #familyWrap { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  #familyWrap { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) scale(1.13);
                 width: min(100vw, 56.25svh); height: min(177.78vw, 100svh);
                 z-index: 5; pointer-events: none; }
   .ftband { position: absolute; left: 0; width: 100%; height: auto; display: block;
             opacity: 0; pointer-events: none; user-select: none;
-            -webkit-user-drag: none; will-change: opacity; }
+            -webkit-user-drag: none; will-change: opacity; transition: opacity 1.2s ease; }
   #ftb0 { top: 0; }
   #ftb1 { top: 40.39%; }
   #ftb2 { top: 54.01%; }
@@ -289,23 +289,18 @@
       sec1.classList.add('showhint');
     }, 1700);
   }
-  // family text reveals one couplet at a time as we scroll into the nursery
-  var ftBands = [
-    { el: document.getElementById('ftb0'), s: 0.30, e: 0.48 },
-    { el: document.getElementById('ftb1'), s: 0.52, e: 0.70 },
-    { el: document.getElementById('ftb2'), s: 0.74, e: 0.92 }
-  ];
-  function revealFamily(prog) {
-    for (var i = 0; i < ftBands.length; i++) {
-      var b = ftBands[i];
-      b.el.style.opacity = Math.max(0, Math.min(1, (prog - b.s) / (b.e - b.s)));
-    }
+  // family text fades in one couplet at a time, slowly, once the nursery comes into view
+  var ftEls = [document.getElementById('ftb0'), document.getElementById('ftb1'), document.getElementById('ftb2')];
+  var familyShown = false;
+  function revealFamily() {
+    if (familyShown) return; familyShown = true;
+    ftEls.forEach(function (el, i) { setTimeout(function () { el.style.opacity = 1; }, i * 1000); });
   }
   scroller.addEventListener('scroll', function () {
     if (scroller.scrollTop > 8) scrollHint.classList.add('hide');
     var max = scroller.scrollHeight - scroller.clientHeight;
     var prog = max > 0 ? scroller.scrollTop / max : 0;
-    revealFamily(prog);
+    if (prog > 0.5) revealFamily();
     if (prog > 0.4 && nursery.paused) { try { nursery.play().catch(function () {}); } catch (e) {} }
   }, { passive: true });
 
