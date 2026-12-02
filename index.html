@@ -236,7 +236,7 @@
     intro.classList.add('gone');
     setTimeout(function () { intro.style.visibility = 'hidden'; }, 1050);
   }
-  var DISSOLVE_LEAD = 5;   // start the dissolve to the scratch page this many seconds before the video ends
+  var DISSOLVE_LEAD = 3.1;   // dissolve just as the aeroplane reaches the corner (~8.7s of an 11.8s clip)
   video.addEventListener('ended', showScratch);
   video.addEventListener('timeupdate', function () {
     if (video.duration && video.currentTime >= video.duration - DISSOLVE_LEAD) showScratch();
