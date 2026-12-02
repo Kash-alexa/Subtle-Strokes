@@ -112,8 +112,10 @@
               left: calc((100vw - min(100vw, 56.25svh)) / 2 + 14px);
               bottom: calc(100svh - min(177.78vw, 100svh) + 14px);
               width: 44px; height: 60px; padding: 0; border: 0; background: none;
-              cursor: pointer; transition: transform .18s ease, filter .35s ease;
+              cursor: pointer; opacity: 0; pointer-events: none;   /* hidden until the plane scene */
+              transition: opacity .6s ease, transform .18s ease, filter .35s ease;
               -webkit-tap-highlight-color: transparent; }
+  #musicBtn.shown { opacity: 1; pointer-events: auto; }
   #musicBtn img { width: 100%; height: 100%; object-fit: contain; display: block;
                   filter: drop-shadow(0 1px 3px rgba(0,0,0,.28)); }
   #musicBtn:active { transform: scale(.92); }
@@ -358,6 +360,7 @@
   var DISSOLVE_LEAD = 1.6;   // dissolve ~10.3s into the 11.8s clip (plane fully passed, short beat, then dissolve)
   video.addEventListener('ended', showScratch);
   video.addEventListener('timeupdate', function () {
+    if (video.currentTime >= 5.4) document.getElementById('musicBtn').classList.add('shown');  // show icon once the plane scene opens
     if (video.duration && video.currentTime >= video.duration - DISSOLVE_LEAD) showScratch();
   });
 
