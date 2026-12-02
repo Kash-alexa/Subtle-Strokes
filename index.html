@@ -9,31 +9,27 @@
   html, body { height: 100%; background: #eaf4fb; -webkit-tap-highlight-color: transparent; }
   body { overflow: hidden; }
 
-  /* soft blurred backdrop — stays FIXED behind both sections so the scroll feels like one world */
-  #bgfill { position: fixed; inset: -4%; width: 108%; height: 108%; object-fit: cover;
-            filter: blur(34px) saturate(1.04) brightness(1.02); transform: scale(1.08);
-            pointer-events: none; user-select: none; -webkit-user-drag: none; z-index: 0; }
-
   /* vertical scroller holding the two stacked 9:16 sections; locked until the reveal is done.
      No scroll-snap / smooth-scroll — plain native scrolling is the most robust on mobile. */
   #scroller { position: fixed; inset: 0; z-index: 1; overflow: hidden;
               overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
-  #scroller.scrollable { overflow-y: auto; touch-action: pan-y; }
+  #scroller.scrollable { overflow-y: auto; scroll-snap-type: y mandatory; touch-action: pan-y; }
   #scroller::-webkit-scrollbar { width: 0; height: 0; }
   #scroller { scrollbar-width: none; }
 
-  /* two 9:16 scenes stacked DIRECTLY into one continuous column — no letterbox gap
-     between them, so it reads as a single panel and survives viewport resizes. */
-  #sec1, #sec2 { width: 100%; position: relative; display: flex; justify-content: center; }
-  #sec2 { opacity: 0; transition: opacity .8s ease; }        /* nursery stays hidden until the reveal */
+  /* each scene fills the screen like an Instagram reel: the 9:16 art is scaled to COVER the
+     viewport and the overflow (sides or top/bottom) is cropped — no strips, no blur, no peek. */
+  #sec1, #sec2 { height: 100%; width: 100%; position: relative; overflow: hidden; scroll-snap-align: start;
+                 display: flex; align-items: center; justify-content: center; background: #dcebf7; }
+  #sec2 { opacity: 0; transition: opacity .8s ease; }
   #scroller.scrollable #sec2 { opacity: 1; }
 
-  /* 9:16 stage — the whole 1080x1920 artwork always shows, never cropped.
-     svh (stable small viewport) keeps the size constant while scrolling on mobile. */
+  /* 9:16 stage scaled to COVER the viewport (overflow clipped by the section) so each
+     scene fills the screen on any device; stays 9:16 so the scratch geometry is unchanged. */
   #stage, #stage2 {
     position: relative;
-    width: min(100vw, 56.25svh);
-    height: min(177.78vw, 100svh);
+    width: max(100vw, 56.25svh);
+    height: max(177.78vw, 100svh);
     overflow: hidden;
     z-index: 1;
   }
@@ -100,8 +96,13 @@
   /* the family text is the exact image provided (white keyed out), sliced into three
      light couplet crops positioned over the scene; they reveal one-by-one on scroll.
      (Separate small crops avoid loading three full-size copies, which broke on mobile.) */
+  /* the family text keeps its own contained 9:16 size (centred in the viewport) so it stays
+     a readable size instead of zooming with the cover-filled nursery behind it */
+  #familyWrap { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+                width: min(100vw, 56.25svh); height: min(177.78vw, 100svh);
+                z-index: 5; pointer-events: none; }
   .ftband { position: absolute; left: 0; width: 100%; height: auto; display: block;
-            z-index: 5; opacity: 0; pointer-events: none; user-select: none;
+            opacity: 0; pointer-events: none; user-select: none;
             -webkit-user-drag: none; will-change: opacity; }
   #ftb0 { top: 0; }
   #ftb1 { top: 40.39%; }
@@ -109,8 +110,7 @@
 
   /* ---------- tiny music toggle (gramophone), bottom-LEFT, inside the scene art ---------- */
   #musicBtn { position: fixed; z-index: 200;
-              left: calc((100vw - min(100vw, 56.25svh)) / 2 + 14px);
-              bottom: calc(100svh - min(177.78vw, 100svh) + 16px);
+              left: 14px; bottom: 16px;
               width: 46px; height: 46px; padding: 0; border: 0; background: none;
               cursor: pointer; opacity: 0; pointer-events: none;   /* hidden until the plane scene */
               transition: opacity .6s ease, transform .18s ease;
@@ -126,7 +126,6 @@
 </style>
 </head>
 <body>
-<img id="bgfill" src="assets/p2_cover.jpg" alt="" aria-hidden="true">
 <main id="scroller">
 
   <!-- section one: the interactive announcement -->
@@ -166,9 +165,11 @@
     <div id="stage2">
       <video class="fill" id="nursery" loop muted playsinline webkit-playsinline preload="auto"
              poster="assets/nursery_poster.jpg" src="assets/nursery.mp4"></video>
-      <img class="ftband" id="ftb0" src="assets/family_text_0.png" alt="Overjoyed Dadi &amp; Dadu, Meeta &amp; Sandeep">
-      <img class="ftband" id="ftb1" src="assets/family_text_1.png" alt="Elated Nani &amp; Nanu, Poonam &amp; Rajesh">
-      <img class="ftband" id="ftb2" src="assets/family_text_2.png" alt="Excited Mausi, Vidhanshi">
+      <div id="familyWrap">
+        <img class="ftband" id="ftb0" src="assets/family_text_0.png" alt="Overjoyed Dadi &amp; Dadu, Meeta &amp; Sandeep">
+        <img class="ftband" id="ftb1" src="assets/family_text_1.png" alt="Elated Nani &amp; Nanu, Poonam &amp; Rajesh">
+        <img class="ftband" id="ftb2" src="assets/family_text_2.png" alt="Excited Mausi, Vidhanshi">
+      </div>
     </div>
   </section>
 
