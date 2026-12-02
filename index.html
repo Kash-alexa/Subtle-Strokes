@@ -92,9 +92,12 @@
 
   /* ---------- section two: the nursery loop + family text ---------- */
   #nursery { background:#dcebf7; }
-  /* the family text is the exact image provided (white keyed out), full-size overlay;
-     fades in with scroll */
-  #familyText { z-index: 5; opacity: 0; will-change: opacity; }
+  /* the family text is the exact image provided (white keyed out). Three couplet
+     bands clipped from the same image reveal one-by-one as you scroll. */
+  .ftband { z-index: 5; opacity: 0; will-change: opacity; }
+  #ftb0 { clip-path: inset(0 0 59.6% 0); }      /* Dadi & Dadu / Meeta & Sandeep */
+  #ftb1 { clip-path: inset(40.4% 0 46% 0); }    /* Nani & Nanu / Poonam & Rajesh */
+  #ftb2 { clip-path: inset(54% 0 0 0); }        /* Mausi / Vidhanshi */
 </style>
 </head>
 <body>
@@ -138,7 +141,9 @@
     <div id="stage2">
       <video class="fill" id="nursery" loop muted playsinline webkit-playsinline preload="auto"
              poster="assets/nursery_poster.jpg" src="assets/nursery.mp4"></video>
-      <img class="fill" id="familyText" src="assets/family_text.png" alt="Overjoyed Dadi &amp; Dadu Meeta &amp; Sandeep; Elated Nani &amp; Nanu Poonam &amp; Rajesh; Excited Mausi Vidhanshi">
+      <img class="fill ftband" id="ftb0" src="assets/family_text.png" alt="Overjoyed Dadi &amp; Dadu, Meeta &amp; Sandeep">
+      <img class="fill ftband" id="ftb1" src="assets/family_text.png" alt="Elated Nani &amp; Nanu, Poonam &amp; Rajesh">
+      <img class="fill ftband" id="ftb2" src="assets/family_text.png" alt="Excited Mausi, Vidhanshi">
     </div>
   </section>
 
@@ -244,11 +249,17 @@
       panel1.classList.add('showhint');
     }, 1700);
   }
-  // family text (exact provided image) fades in as we scroll into the nursery
-  var familyText = document.getElementById('familyText');
+  // family text reveals one couplet at a time as we scroll into the nursery
+  var ftBands = [
+    { el: document.getElementById('ftb0'), s: 0.30, e: 0.48 },
+    { el: document.getElementById('ftb1'), s: 0.52, e: 0.70 },
+    { el: document.getElementById('ftb2'), s: 0.74, e: 0.92 }
+  ];
   function revealFamily(prog) {
-    var o = Math.max(0, Math.min(1, (prog - 0.28) / 0.6));   // starts ~28% scroll, full near the bottom
-    familyText.style.opacity = o;
+    for (var i = 0; i < ftBands.length; i++) {
+      var b = ftBands[i];
+      b.el.style.opacity = Math.max(0, Math.min(1, (prog - b.s) / (b.e - b.s)));
+    }
   }
   scroller.addEventListener('scroll', function () {
     if (scroller.scrollTop > 8) scrollHint.classList.add('hide');
