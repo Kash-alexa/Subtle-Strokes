@@ -48,7 +48,7 @@
   #scratchCanvas:active { cursor: grabbing; }
   #scratchCanvas.gone { pointer-events: none; opacity: 0; transition: opacity 900ms ease; }  /* subtle dissolve */
 
-  #revealGlow { position:absolute; left:50%; top:47.9%; transform:translate(-50%,-50%) scale(.6);
+  #revealGlow { position:absolute; left:50%; top:51.5%; transform:translate(-50%,-50%) scale(.6);
                 z-index:1; width:72%; aspect-ratio:1; border-radius:50%; pointer-events:none; opacity:0;
                 background: radial-gradient(circle, rgba(120,195,255,.55), rgba(120,195,255,0) 68%); }
   #scratch.done #revealGlow { animation: glowPop 1.3s ease-out both; }
@@ -60,7 +60,7 @@
   /* glossy shine sweeping across the "scratch to reveal" glass */
   #shine { position: absolute; inset: 0; z-index: 3; pointer-events: none; opacity: 0;
            transition: opacity .6s ease;
-           clip-path: ellipse(23.6% 15.4% at 50.46% 47.92%); overflow: hidden; }
+           clip-path: ellipse(23.5% 17.5% at 50% 51.5%); overflow: hidden; }
   #scratch.ready #shine { opacity: 1; }
   #scratch.scratching #shine,
   #scratch.done #shine { opacity: 0; }   /* shine only on the idle "gently scratch" screen */
@@ -160,7 +160,7 @@
 <script>
 (function () {
   var COVER = 'assets/p2_cover.jpg';
-  var OV = { cx: 545/1080, cy: 920/1920, rx: 255/1080, ry: 296/1920 };   // oval glass to scratch
+  var OV = { cx: 0.50, cy: 0.515, rx: 0.235, ry: 0.175 };   // oval glass to scratch (matches cover art)
   var BRUSH = 0.055;
   var DONE_AT = 0.5;
 
