@@ -6,8 +6,13 @@
 <title>Baby Announcement</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { height: 100%; background: #eaf4fb; -webkit-tap-highlight-color: transparent; }
+  html, body { height: 100%; background: #dcebf7; -webkit-tap-highlight-color: transparent; }
   body { overflow: hidden; }
+
+  /* blurred backdrop — only visible on screens wider than a phone (behind the centred frame) */
+  #bgfill { position: fixed; inset: -6%; width: 112%; height: 112%; object-fit: cover;
+            filter: blur(42px) saturate(1.08) brightness(1.02); transform: scale(1.1);
+            z-index: 0; pointer-events: none; user-select: none; -webkit-user-drag: none; }
 
   /* vertical scroller holding the two stacked 9:16 sections; locked until the reveal is done.
      No scroll-snap / smooth-scroll — plain native scrolling is the most robust on mobile. */
@@ -20,18 +25,23 @@
   /* each scene fills the screen like an Instagram reel: the 9:16 art is scaled to COVER the
      viewport and the overflow (sides or top/bottom) is cropped — no strips, no blur, no peek. */
   #sec1, #sec2 { height: 100%; width: 100%; position: relative; overflow: hidden; scroll-snap-align: start;
-                 display: flex; align-items: center; justify-content: center; background: #dcebf7; }
+                 display: flex; align-items: center; justify-content: center; background: transparent; }
   #sec2 { opacity: 0; transition: opacity .8s ease; }
   #scroller.scrollable #sec2 { opacity: 1; }
 
-  /* 9:16 stage scaled to COVER the viewport (overflow clipped by the section) so each
-     scene fills the screen on any device; stays 9:16 so the scratch geometry is unchanged. */
+  /* 9:16 stage. On phones (taller than 9:16) it COVERS the viewport (fills the screen).
+     On anything wider than a phone it becomes a centred portrait "phone" with a blurred
+     surround. Stays 9:16 either way, so the scratch geometry is unchanged. */
   #stage, #stage2 {
     position: relative;
     width: max(100vw, 56.25svh);
     height: max(177.78vw, 100svh);
     overflow: hidden;
     z-index: 1;
+  }
+  @media (min-aspect-ratio: 2 / 3) {   /* only tablets/desktops — phones up to iPhone SE stay full-bleed */
+    #stage, #stage2 { width: 56.25svh; height: 100svh;
+                      box-shadow: 0 10px 40px rgba(0,0,0,.28); border-radius: 2px; }
   }
   .fill { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; display: block;
           pointer-events: none; user-select: none; -webkit-user-drag: none; }
@@ -128,6 +138,7 @@
 </style>
 </head>
 <body>
+<img id="bgfill" src="assets/nursery_poster.jpg" alt="" aria-hidden="true">
 <main id="scroller">
 
   <!-- section one: the interactive announcement -->
