@@ -4,9 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Baby Announcement</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&family=Great+Vibes&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { height: 100%; background: #eaf4fb; -webkit-tap-highlight-color: transparent; }
@@ -95,15 +92,9 @@
 
   /* ---------- section two: the nursery loop + family text ---------- */
   #nursery { background:#dcebf7; }
-  #family { position: absolute; left: 0; right: 0; top: 25.5%; z-index: 5;
-            text-align: center; padding: 0 7%; pointer-events: none; }
-  #family .grp { margin-bottom: 6.5%; opacity: 0; transform: translateY(16px);
-                 will-change: opacity, transform; }
-  #family .rel { font-family: 'Great Vibes', cursive; color: #6e5a3c;
-                 font-size: min(6vw, 3.38dvh); line-height: 1.18; }
-  #family .nm  { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic;
-                 font-weight: 600; color: #1e5c86; font-size: min(6.4vw, 3.6dvh);
-                 line-height: 1.2; margin-top: 1%; }
+  /* the family text is the exact image provided (white keyed out), full-size overlay;
+     fades in with scroll */
+  #familyText { z-index: 5; opacity: 0; will-change: opacity; }
 </style>
 </head>
 <body>
@@ -147,20 +138,7 @@
     <div id="stage2">
       <video class="fill" id="nursery" loop muted playsinline webkit-playsinline preload="auto"
              poster="assets/nursery_poster.jpg" src="assets/nursery.mp4"></video>
-      <div id="family">
-        <div class="grp">
-          <div class="rel">Overjoyed&nbsp; Dadi &amp; Dadu</div>
-          <div class="nm">Meeta &amp; Sandeep</div>
-        </div>
-        <div class="grp">
-          <div class="rel">Elated Nani &amp; Nanu</div>
-          <div class="nm">Poonam &amp; Rajesh</div>
-        </div>
-        <div class="grp">
-          <div class="rel">Excited Mausi</div>
-          <div class="nm">Vidhanshi</div>
-        </div>
-      </div>
+      <img class="fill" id="familyText" src="assets/family_text.png" alt="Overjoyed Dadi &amp; Dadu Meeta &amp; Sandeep; Elated Nani &amp; Nanu Poonam &amp; Rajesh; Excited Mausi Vidhanshi">
     </div>
   </section>
 
@@ -266,15 +244,11 @@
       panel1.classList.add('showhint');
     }, 1700);
   }
-  // family text fades in group-by-group as we scroll into the nursery
-  var groups = Array.prototype.slice.call(document.querySelectorAll('#family .grp'));
+  // family text (exact provided image) fades in as we scroll into the nursery
+  var familyText = document.getElementById('familyText');
   function revealFamily(prog) {
-    for (var i = 0; i < groups.length; i++) {
-      var start = 0.26 + i * 0.22, len = 0.26;            // staggered reveal windows
-      var o = Math.max(0, Math.min(1, (prog - start) / len));
-      groups[i].style.opacity = o;
-      groups[i].style.transform = 'translateY(' + ((1 - o) * 16) + 'px)';
-    }
+    var o = Math.max(0, Math.min(1, (prog - 0.28) / 0.6));   // starts ~28% scroll, full near the bottom
+    familyText.style.opacity = o;
   }
   scroller.addEventListener('scroll', function () {
     if (scroller.scrollTop > 8) scrollHint.classList.add('hide');
