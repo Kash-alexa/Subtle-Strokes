@@ -14,22 +14,25 @@
             filter: blur(34px) saturate(1.04) brightness(1.02); transform: scale(1.08);
             pointer-events: none; user-select: none; -webkit-user-drag: none; z-index: 0; }
 
-  /* vertical scroller holding the two stacked 9:16 sections; locked until the reveal is done */
+  /* vertical scroller holding the two stacked 9:16 sections; locked until the reveal is done.
+     No scroll-snap / smooth-scroll — plain native scrolling is the most robust on mobile. */
   #scroller { position: fixed; inset: 0; z-index: 1; overflow: hidden;
-              scroll-behavior: smooth; -webkit-overflow-scrolling: touch; }
-  #scroller.scrollable { overflow-y: auto; scroll-snap-type: y proximity; }
+              overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+  #scroller.scrollable { overflow-y: auto; touch-action: pan-y; }
   #scroller::-webkit-scrollbar { width: 0; height: 0; }
   #scroller { scrollbar-width: none; }
 
-  .panel { height: 100dvh; width: 100%; position: relative;
-           display: flex; align-items: center; justify-content: center;
-           scroll-snap-align: center; }
+  /* panels are 100% of the fixed scroller (stable) rather than 100dvh, which jumps as
+     the mobile address bar shows/hides and makes the scroll feel like it "breaks". */
+  .panel { height: 100%; width: 100%; position: relative;
+           display: flex; align-items: center; justify-content: center; }
 
-  /* 9:16 stage — the whole 1080x1920 artwork always shows, never cropped */
+  /* 9:16 stage — the whole 1080x1920 artwork always shows, never cropped.
+     svh (stable small viewport) keeps the size constant while scrolling on mobile. */
   #stage, #stage2 {
     position: relative;
-    width: min(100vw, 56.25dvh);
-    height: min(177.78vw, 100dvh);
+    width: min(100vw, 56.25svh);
+    height: min(177.78vw, 100svh);
     overflow: hidden;
     z-index: 1;
   }
@@ -42,7 +45,7 @@
   #scratchCanvas { position: absolute; left: 0; top: 0; z-index: 2; width: 100%; height: 100%;
                    touch-action: none; cursor: grab; }
   #scratchCanvas:active { cursor: grabbing; }
-  #scratchCanvas.gone { pointer-events: none; opacity: 0; transition: opacity 650ms ease; }
+  #scratchCanvas.gone { pointer-events: none; opacity: 0; transition: opacity 900ms ease; }  /* subtle dissolve */
 
   #revealGlow { position:absolute; left:50%; top:47.9%; transform:translate(-50%,-50%) scale(.6);
                 z-index:1; width:72%; aspect-ratio:1; border-radius:50%; pointer-events:none; opacity:0;
@@ -51,8 +54,7 @@
   @keyframes glowPop { 0%{opacity:0; transform:translate(-50%,-50%) scale(.6)}
                         45%{opacity:1; transform:translate(-50%,-50%) scale(1.05)}
                         100%{opacity:0; transform:translate(-50%,-50%) scale(1.25)} }
-  #scratch.done #revealImg { animation: revealPop 1100ms cubic-bezier(.22,1.2,.36,1) both; transform-origin:50% 48%; }
-  @keyframes revealPop { 0%{ transform:scale(1) } 35%{ transform:scale(1.025) } 100%{ transform:scale(1) } }
+  /* reveal is a plain dissolve (canvas fades away) — no scale/push on the image */
 
   /* glossy shine sweeping across the "scratch to reveal" glass */
   #shine { position: absolute; inset: 0; z-index: 3; pointer-events: none; opacity: 0;
@@ -70,20 +72,22 @@
   /* petal + popper celebration — must sit above the scratch page (z-index 10) */
   #petals { position: absolute; inset: 0; z-index: 40; pointer-events: none; }
 
-  /* ---------- scroll-down hint — appears after the reveal ---------- */
-  #scrollHint { position: absolute; left: 50%; bottom: 4.5%; transform: translateX(-50%);
+  /* ---------- scroll-down hint — appears after the reveal, below the mirror ---------- */
+  #scrollHint { position: absolute; left: 50%; bottom: 6%; transform: translateX(-50%);
                 z-index: 45; text-align: center; pointer-events: none; opacity: 0;
-                transition: opacity .8s ease; color: #8a6a53;
-                text-shadow: 0 1px 3px rgba(255,255,255,.65);
+                transition: opacity .8s ease; color: #6b5230;
+                padding: 6px 15px 8px; border-radius: 22px;
+                background: rgba(255,255,255,.4); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
+                text-shadow: 0 1px 2px rgba(255,255,255,.95);
                 font-family: Georgia, 'Times New Roman', serif; }
   #panel1.showhint #scrollHint { opacity: 1; animation: hintBob 1.9s ease-in-out infinite; }
   #scrollHint.hide { opacity: 0 !important; animation: none; }
-  #scrollHint .label { font-size: 15px; letter-spacing: .42em; font-style: italic; }
-  #scrollHint .chevs { margin-top: 7px; display: flex; flex-direction: column; align-items: center; }
-  #scrollHint .chevs svg { width: 24px; height: 12px; display: block; }
+  #scrollHint .label { font-size: 14px; letter-spacing: .4em; font-style: italic; }
+  #scrollHint .chevs { margin-top: 4px; display: flex; flex-direction: column; align-items: center; }
+  #scrollHint .chevs svg { width: 22px; height: 11px; display: block; }
   #scrollHint .chevs svg:nth-child(2) { opacity: .5; margin-top: -4px; }
   @keyframes hintBob { 0%,100% { transform: translateX(-50%) translateY(0); }
-                       50%      { transform: translateX(-50%) translateY(8px); } }
+                       50%      { transform: translateX(-50%) translateY(7px); } }
 
   /* ---------- intro video (screen one) ---------- */
   #intro { position: absolute; inset: 0; z-index: 50; cursor: pointer; background:#cfe6f6; }
@@ -92,12 +96,15 @@
 
   /* ---------- section two: the nursery loop + family text ---------- */
   #nursery { background:#dcebf7; }
-  /* the family text is the exact image provided (white keyed out). Three couplet
-     bands clipped from the same image reveal one-by-one as you scroll. */
-  .ftband { z-index: 5; opacity: 0; will-change: opacity; }
-  #ftb0 { clip-path: inset(0 0 59.6% 0); }      /* Dadi & Dadu / Meeta & Sandeep */
-  #ftb1 { clip-path: inset(40.4% 0 46% 0); }    /* Nani & Nanu / Poonam & Rajesh */
-  #ftb2 { clip-path: inset(54% 0 0 0); }        /* Mausi / Vidhanshi */
+  /* the family text is the exact image provided (white keyed out), sliced into three
+     light couplet crops positioned over the scene; they reveal one-by-one on scroll.
+     (Separate small crops avoid loading three full-size copies, which broke on mobile.) */
+  .ftband { position: absolute; left: 0; width: 100%; height: auto; display: block;
+            z-index: 5; opacity: 0; pointer-events: none; user-select: none;
+            -webkit-user-drag: none; will-change: opacity; }
+  #ftb0 { top: 0; }
+  #ftb1 { top: 40.39%; }
+  #ftb2 { top: 54.01%; }
 </style>
 </head>
 <body>
@@ -124,15 +131,15 @@
                poster="assets/intro_poster.jpg" src="assets/intro_web.mp4"></video>
       </div>
 
-    </div>
-
-    <!-- scroll-down hint, shown once the baby is revealed -->
-    <div id="scrollHint" aria-hidden="true">
-      <div class="label">SCROLL</div>
-      <div class="chevs">
-        <svg viewBox="0 0 24 12" fill="none"><path d="M2 2l10 8 10-8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <svg viewBox="0 0 24 12" fill="none"><path d="M2 2l10 8 10-8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <!-- scroll-down hint, shown once the baby is revealed (sits over the art, below the mirror) -->
+      <div id="scrollHint" aria-hidden="true">
+        <div class="label">SCROLL</div>
+        <div class="chevs">
+          <svg viewBox="0 0 24 12" fill="none"><path d="M2 2l10 8 10-8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg viewBox="0 0 24 12" fill="none"><path d="M2 2l10 8 10-8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
       </div>
+
     </div>
   </section>
 
@@ -141,9 +148,9 @@
     <div id="stage2">
       <video class="fill" id="nursery" loop muted playsinline webkit-playsinline preload="auto"
              poster="assets/nursery_poster.jpg" src="assets/nursery.mp4"></video>
-      <img class="fill ftband" id="ftb0" src="assets/family_text.png" alt="Overjoyed Dadi &amp; Dadu, Meeta &amp; Sandeep">
-      <img class="fill ftband" id="ftb1" src="assets/family_text.png" alt="Elated Nani &amp; Nanu, Poonam &amp; Rajesh">
-      <img class="fill ftband" id="ftb2" src="assets/family_text.png" alt="Excited Mausi, Vidhanshi">
+      <img class="ftband" id="ftb0" src="assets/family_text_0.png" alt="Overjoyed Dadi &amp; Dadu, Meeta &amp; Sandeep">
+      <img class="ftband" id="ftb1" src="assets/family_text_1.png" alt="Elated Nani &amp; Nanu, Poonam &amp; Rajesh">
+      <img class="ftband" id="ftb2" src="assets/family_text_2.png" alt="Excited Mausi, Vidhanshi">
     </div>
   </section>
 
