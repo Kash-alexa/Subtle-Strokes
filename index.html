@@ -22,10 +22,11 @@
   #scroller::-webkit-scrollbar { width: 0; height: 0; }
   #scroller { scrollbar-width: none; }
 
-  /* panels are 100% of the fixed scroller (stable) rather than 100dvh, which jumps as
-     the mobile address bar shows/hides and makes the scroll feel like it "breaks". */
-  .panel { height: 100%; width: 100%; position: relative;
-           display: flex; align-items: center; justify-content: center; }
+  /* two 9:16 scenes stacked DIRECTLY into one continuous column — no letterbox gap
+     between them, so it reads as a single panel and survives viewport resizes. */
+  #sec1, #sec2 { width: 100%; position: relative; display: flex; justify-content: center; }
+  #sec2 { opacity: 0; transition: opacity .8s ease; }        /* nursery stays hidden until the reveal */
+  #scroller.scrollable #sec2 { opacity: 1; }
 
   /* 9:16 stage — the whole 1080x1920 artwork always shows, never cropped.
      svh (stable small viewport) keeps the size constant while scrolling on mobile. */
@@ -73,12 +74,14 @@
   #petals { position: absolute; inset: 0; z-index: 40; pointer-events: none; }
 
   /* ---------- scroll-down hint — appears after the reveal, below the mirror ---------- */
-  #scrollHint { position: absolute; left: 50%; top: 73%; transform: translateX(-50%);
+  #scrollHint { position: absolute; left: 50%; top: 76%; transform: translateX(-50%);
                 z-index: 45; text-align: center; pointer-events: none; opacity: 0;
                 transition: opacity .8s ease; color: #6b5230;
-                text-shadow: 0 1px 3px rgba(255,255,255,.95), 0 0 6px rgba(255,255,255,.8);
+                padding: 6px 16px 8px; border-radius: 22px;
+                background: rgba(255,255,255,.44); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
+                text-shadow: 0 1px 2px rgba(255,255,255,.95);
                 font-family: Georgia, 'Times New Roman', serif; }
-  #panel1.showhint #scrollHint { opacity: 1; animation: hintBob 1.9s ease-in-out infinite; }
+  #sec1.showhint #scrollHint { opacity: 1; animation: hintBob 1.9s ease-in-out infinite; }
   #scrollHint.hide { opacity: 0 !important; animation: none; }
   #scrollHint .label { font-size: 14px; letter-spacing: .4em; font-style: italic; }
   #scrollHint .chevs { margin-top: 4px; display: flex; flex-direction: column; align-items: center; }
@@ -110,7 +113,7 @@
 <main id="scroller">
 
   <!-- section one: the interactive announcement -->
-  <section class="panel" id="panel1">
+  <section id="sec1">
     <div id="stage">
 
       <!-- scratch page, revealed when the video ends -->
@@ -142,7 +145,7 @@
   </section>
 
   <!-- section two: the looping nursery scene -->
-  <section class="panel" id="panel2">
+  <section id="sec2">
     <div id="stage2">
       <video class="fill" id="nursery" loop muted playsinline webkit-playsinline preload="auto"
              poster="assets/nursery_poster.jpg" src="assets/nursery.mp4"></video>
@@ -242,7 +245,7 @@
 
   // ---- unlock scroll to the nursery section + show the scroll hint ----
   var scroller   = document.getElementById('scroller');
-  var panel1     = document.getElementById('panel1');
+  var sec1       = document.getElementById('sec1');
   var scrollHint = document.getElementById('scrollHint');
   var nursery    = document.getElementById('nursery');
   var scrollOn = false;
@@ -251,7 +254,7 @@
     try { nursery.muted = true; nursery.play().catch(function () {}); } catch (e) {}
     setTimeout(function () {                     // let the reveal settle before inviting the scroll
       scroller.classList.add('scrollable');
-      panel1.classList.add('showhint');
+      sec1.classList.add('showhint');
     }, 1700);
   }
   // family text reveals one couplet at a time as we scroll into the nursery
