@@ -106,6 +106,17 @@
   #ftb0 { top: 0; }
   #ftb1 { top: 40.39%; }
   #ftb2 { top: 54.01%; }
+
+  /* ---------- tiny music toggle (gramophone) pinned bottom-right ---------- */
+  #musicBtn { position: fixed; right: 11px; bottom: 11px; z-index: 200;
+              width: 44px; height: 60px; padding: 0; border: 0; background: none;
+              cursor: pointer; opacity: 1; transition: opacity .35s ease, transform .18s ease;
+              -webkit-tap-highlight-color: transparent; }
+  #musicBtn img { width: 100%; height: 100%; object-fit: contain; display: block;
+                  filter: drop-shadow(0 1px 3px rgba(0,0,0,.28)); }
+  #musicBtn:active { transform: scale(.92); }
+  #musicBtn.off { opacity: .42; }                         /* faded = music off */
+  #musicBtn.off img { filter: grayscale(.55) drop-shadow(0 1px 2px rgba(0,0,0,.18)); }
 </style>
 </head>
 <body>
@@ -156,6 +167,12 @@
   </section>
 
 </main>
+
+<!-- background music + tiny gramophone toggle -->
+<audio id="music" src="assets/music.mp3" loop preload="auto"></audio>
+<button id="musicBtn" class="off" type="button" aria-label="Toggle music">
+  <img src="assets/music_icon.png" alt="Music" draggable="false">
+</button>
 
 <script>
 (function () {
@@ -343,9 +360,30 @@
     if (video.duration && video.currentTime >= video.duration - DISSOLVE_LEAD) showScratch();
   });
 
-  // ---- reliable tap-to-play ----
+  // ---- background music + gramophone toggle ----
+  var music = document.getElementById('music');
+  var musicBtn = document.getElementById('musicBtn');
+  function playMusic() {
+    var p = music.play();
+    if (p && p.then) p.then(function () { musicBtn.classList.remove('off'); }).catch(function () {});
+    else musicBtn.classList.remove('off');
+  }
+  function startMusicOnce() {
+    if (music.dataset.started) return;
+    music.dataset.started = '1';
+    playMusic();
+  }
+  musicBtn.addEventListener('click', function (e) {
+    e.stopPropagation(); e.preventDefault();
+    music.dataset.started = '1';
+    if (music.paused) playMusic();
+    else { music.pause(); musicBtn.classList.add('off'); }
+  });
+
+  // ---- reliable tap-to-play (also starts the music on the first tap) ----
   var started = false, wantPlay = false;
   function tryPlay() {
+    startMusicOnce();
     if (started || armed) return;
     video.muted = true; video.defaultMuted = true; video.playsInline = true;
     var p;
