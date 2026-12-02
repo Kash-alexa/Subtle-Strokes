@@ -61,42 +61,9 @@
   /* petal + popper celebration — must sit above the scratch page (z-index 10) */
   #petals { position: absolute; inset: 0; z-index: 40; pointer-events: none; }
 
-  /* ---------- intro: cream envelope opens -> aeroplane video (screen one) ---------- */
-  #intro { position: absolute; inset: 0; z-index: 50; cursor: pointer; background:#f3e7db;
-           perspective: 1500px; }
-  #introVideo { background:#dcebf7; z-index: 1; opacity: 0; transition: opacity .7s ease .5s; }
-  #intro.flooded #introVideo { opacity: 1; }
-
-  /* envelope body (closed front) */
-  #envBody { z-index: 2; transform-origin: 50% 64%;
-             transition: opacity .7s ease, transform 1.1s ease; }
-  #intro.flooded #envBody { opacity: 0; transform: scale(1.06); }
-
-  /* dark interior revealed as the flap lifts (sits above body, below flap) */
-  #envInside { position: absolute; inset: 0; z-index: 3; opacity: 0;
-               clip-path: polygon(0 0, 100% 0, 50% 48%);
-               background: radial-gradient(130% 95% at 50% 0%, #6e5744 0%, #4a3a2c 46%, #291f16 100%);
-               transition: opacity .45s ease; }
-  #intro.opening #envInside { opacity: 1; }
-  #intro.flooded #envInside { opacity: 0; }
-
-  /* top flap: triangle from the top edge down to the wax seal; lifts open on a 3D hinge */
-  #envFlap { z-index: 4; clip-path: polygon(0 0, 100% 0, 50% 48%);
-             transform-origin: 50% 0%; transform: rotateX(0deg);
-             backface-visibility: hidden; will-change: transform;
-             filter: drop-shadow(0 4px 9px rgba(0,0,0,.22));
-             transition: transform 1.05s cubic-bezier(.5,.05,.2,1), filter 1.05s ease; }
-  #intro.opening #envFlap { transform: rotateX(-172deg); filter: brightness(.68); }
-
-  /* soft light bloom from the opening to carry the transition into the sky */
-  #bloom { position: absolute; left: 50%; top: 30%; width: 12%; aspect-ratio: 1; z-index: 5;
-           transform: translate(-50%,-50%) scale(.2); opacity: 0; pointer-events: none; border-radius: 50%;
-           background: radial-gradient(circle, rgba(255,255,255,.95), rgba(255,255,255,.45) 40%, rgba(255,255,255,0) 70%); }
-  #intro.flooded #bloom { animation: bloom 1s ease-out forwards; }
-  @keyframes bloom { 0%{ opacity:0; transform:translate(-50%,-50%) scale(.2); }
-                     30%{ opacity:.9; } 60%{ opacity:.5; transform:translate(-50%,-50%) scale(3.2); }
-                     100%{ opacity:0; transform:translate(-50%,-50%) scale(5); } }
-
+  /* ---------- intro video (screen one) ---------- */
+  #intro { position: absolute; inset: 0; z-index: 50; cursor: pointer; background:#cfe6f6; }
+  #introVideo { background:#cfe6f6; }
   #intro.gone { opacity: 0; pointer-events: none; transition: opacity 1000ms ease; }
 </style>
 </head>
@@ -115,14 +82,10 @@
 
     <canvas id="petals"></canvas>
 
-    <!-- screen one: cream envelope; tap to open -> aeroplane video -->
-    <div id="intro" role="button" tabindex="0" aria-label="Tap to meet our little miracle">
+    <!-- screen one: the intro video; tap to play -->
+    <div id="intro" role="button" tabindex="0" aria-label="Tap to begin">
       <video class="fill" id="introVideo" playsinline webkit-playsinline muted preload="auto"
-             poster="assets/sky_poster.jpg" src="assets/aeroplane.mp4"></video>
-      <img class="fill" id="envBody" src="assets/envelope.jpg" alt="Tap to meet our little miracle" draggable="false">
-      <div id="envInside"></div>
-      <img class="fill" id="envFlap" src="assets/envelope.jpg" alt="" aria-hidden="true" draggable="false">
-      <div id="bloom"></div>
+             poster="assets/intro_poster.jpg" src="assets/intro_web.mp4"></video>
     </div>
 
   </div>
@@ -278,21 +241,22 @@
     if (video.duration && video.currentTime >= video.duration - 0.08) showScratch();
   });
 
-  // ---- tap to open the envelope, then the aeroplane clip plays and hands off ----
-  var opened = false;
-  function openEnvelope() {
-    if (opened || armed) return; opened = true;
-    intro.classList.add('opening');                  // flap lifts, interior shows
-    setTimeout(function () { intro.classList.add('flooded'); }, 520);  // bloom, body fades, video in
+  // ---- reliable tap-to-play ----
+  var started = false, wantPlay = false;
+  function tryPlay() {
+    if (started || armed) return;
     video.muted = true; video.defaultMuted = true; video.playsInline = true;
-    var p = video.play(); if (p && p.catch) p.catch(function () {});   // aeroplane.mp4 starts on clean sky
-    // safety: always reach the scratch page even if the video stalls
-    setTimeout(function () { if (!armed) showScratch(); }, 7500);
+    var p;
+    try { p = video.play(); } catch (e) { wantPlay = true; return; }
+    if (p && p.then) p.then(function () { started = true; wantPlay = false; })
+                      .catch(function () { wantPlay = true; });   // not ready yet — play on canplay / next tap
+    else started = true;
   }
-  intro.addEventListener('click', openEnvelope);
-  intro.addEventListener('touchstart', function () { openEnvelope(); }, { passive: true });
+  video.addEventListener('canplay', function () { if (wantPlay && !started) tryPlay(); });
+  intro.addEventListener('click', tryPlay);
+  intro.addEventListener('touchstart', function (e) { tryPlay(); }, { passive: true });
   intro.addEventListener('keydown', function (e) {
-    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openEnvelope(); }
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tryPlay(); }
   });
 
   coverImg.onload = layout;
