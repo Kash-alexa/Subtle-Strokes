@@ -102,8 +102,10 @@
                 width: min(100vw, 56.25svh); height: min(177.78vw, 100svh);
                 z-index: 5; pointer-events: none; }
   .ftband { position: absolute; left: 0; width: 100%; height: auto; display: block;
-            opacity: 0; pointer-events: none; user-select: none;
-            -webkit-user-drag: none; will-change: opacity; transition: opacity 1.2s ease; }
+            opacity: 0; transform: translateY(26px); pointer-events: none; user-select: none;
+            -webkit-user-drag: none; will-change: opacity, transform;
+            transition: opacity 1.1s ease, transform 1.1s cubic-bezier(.2,.7,.25,1); }
+  .ftband.show { opacity: 1; transform: translateY(0); }   /* rise up as it fades in */
   #ftb0 { top: 0; }
   #ftb1 { top: 40.39%; }
   #ftb2 { top: 54.01%; }
@@ -294,7 +296,7 @@
   var familyShown = false;
   function revealFamily() {
     if (familyShown) return; familyShown = true;
-    ftEls.forEach(function (el, i) { setTimeout(function () { el.style.opacity = 1; }, i * 1000); });
+    ftEls.forEach(function (el, i) { setTimeout(function () { el.classList.add('show'); }, i * 1000); });
   }
   scroller.addEventListener('scroll', function () {
     if (scroller.scrollTop > 8) scrollHint.classList.add('hide');
